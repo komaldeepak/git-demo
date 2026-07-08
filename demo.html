@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login • Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: 59 130 246;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .input-focus {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .input-focus:focus {
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        }
+
+        .form-container {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-md w-full">
+        <!-- Decorative background elements -->
+        <div class="absolute inset-0 bg-[radial-gradient(at_top_right,#3b82f6_0%,transparent_50%)] opacity-20 pointer-events-none"></div>
+        
+        <div class="form-container glass rounded-3xl p-10 relative overflow-hidden">
+            <!-- Header -->
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-600 rounded-2xl mb-6 shadow-xl shadow-blue-500/30">
+                    <i class="fa-solid fa-shield-halved text-3xl text-white"></i>
+                </div>
+                <h1 class="logo-font text-4xl font-semibold text-white tracking-tighter">Portal</h1>
+                <p class="text-slate-400 mt-2 text-lg">Sign in to continue</p>
+            </div>
+
+            <!-- Form -->
+            <form id="loginForm" class="space-y-8">
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Email Address</label>
+                    <div class="relative">
+                        <div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <input 
+                            type="email" 
+                            id="email"
+                            required
+                            class="input-focus w-full bg-slate-900/70 border border-slate-600 text-white rounded-2xl py-4 pl-11 pr-4 focus:outline-none focus:border-blue-500 placeholder-slate-500"
+                            placeholder="you@company.com">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Password</label>
+                    <div class="relative">
+                        <div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <input 
+                            type="password" 
+                            id="password"
+                            required
+                            class="input-focus w-full bg-slate-900/70 border border-slate-600 text-white rounded-2xl py-4 pl-11 pr-12 focus:outline-none focus:border-blue-500 placeholder-slate-500"
+                            placeholder="••••••••">
+                        <button type="button" onclick="togglePassword()" 
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors">
+                            <i id="eyeIcon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Options -->
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 text-slate-400 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 accent-blue-600 bg-slate-900 border-slate-600">
+                        <span class="text-sm">Remember me</span>
+                    </label>
+                    <a href="#" onclick="forgotPassword()" 
+                       class="text-sm text-blue-400 hover:text-blue-300 transition-colors">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-500 active:bg-blue-700 transition-all duration-200 text-white font-semibold py-4 rounded-2xl text-lg shadow-lg shadow-blue-500/30 flex items-center justify-center gap-3">
+                    <span>Sign In</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="my-8 flex items-center gap-4">
+                <div class="flex-1 h-px bg-slate-700"></div>
+                <span class="text-slate-500 text-sm">OR</span>
+                <div class="flex-1 h-px bg-slate-700"></div>
+            </div>
+
+            <!-- Social Login -->
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="socialLogin('google')" 
+                        class="glass hover:bg-white/10 transition-colors flex items-center justify-center gap-3 py-4 rounded-2xl text-white border border-slate-600">
+                    <i class="fa-brands fa-google"></i>
+                    <span class="text-sm font-medium">Google</span>
+                </button>
+                <button onclick="socialLogin('microsoft')" 
+                        class="glass hover:bg-white/10 transition-colors flex items-center justify-center gap-3 py-4 rounded-2xl text-white border border-slate-600">
+                    <i class="fa-brands fa-microsoft"></i>
+                    <span class="text-sm font-medium">Microsoft</span>
+                </button>
+            </div>
+
+            <!-- Sign up -->
+            <p class="text-center mt-10 text-slate-400">
+                Don't have an account? 
+                <a href="#" class="text-blue-400 hover:text-blue-300 font-medium">Sign up</a>
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-slate-500 text-xs mt-8">
+            © 2026 Secure Systems • All rights reserved
+        </p>
+    </div>
+
+    <script>
+        // Tailwind script already loaded via CDN
+
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        }
+
+        function forgotPassword() {
+            alert("Password reset link has been sent to your email.");
+        }
+
+        function socialLogin(provider) {
+            alert(`Continue with ${provider.charAt(0).toUpperCase() + provider.slice(1)}`);
+        }
+
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email && password) {
+                const btn = this.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                
+                btn.innerHTML = `
+                    <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                `;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    alert("✅ Login successful! Welcome back.");
+                    btn.innerHTML = originalText;
+                    // Reset form (optional)
+                    // this.reset();
+                }, 1800);
+            }
+        });
+
+        // Keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const form = document.getElementById('loginForm');
+                if (document.activeElement.tagName === 'INPUT') {
+                    form.dispatchEvent(new Event('submit'));
+                }
+            }
+        });
+    </script>
+</body>
+</html>
